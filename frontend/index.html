@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Food Tinder — Подбор рецептов</title>
+    <link rel="stylesheet" href="/app/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Верхняя шапка -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔥</span>
+                <span class="logo-text">Food Tinder</span>
+            </div>
+            <div class="user-controls">
+                <span id="user-badge" class="badge badge-guest">Гость</span>
+                <button id="open-auth-btn" class="btn-outline">Войти</button>
+                <button id="logout-btn" class="btn-outline hidden">Выйти</button>
+            </div>
+        </header>
+
+        <!-- Основной контейнер экранов -->
+        <main class="views-container">
+            <!-- ВКЛАДКА 1: ЛЕНТА СВАЙПОВ (Активна на Этапе 2) -->
+            <section id="view-feed" class="view-section active">
+                <div id="card-stack" class="card-stack">
+                    <div class="state-message">
+                        <div class="spinner"></div>
+                        <p>Подбираем вкусные рецепты...</p>
+                    </div>
+                </div>
+
+                <div class="desktop-hints">
+                    <span>⬅️ Пропустить</span>
+                    <span>⬆️ В избранное</span>
+                    <span>➡️ Лайк</span>
+                    <span>Space — Рецепт</span>
+                </div>
+
+                <div class="actions-bar">
+                    <button id="btn-dislike" class="action-btn btn-dislike" title="Не нравится">✕</button>
+                    <button id="btn-info" class="action-btn btn-info" title="Подробнее">ⓘ</button>
+                    <button id="btn-favorite" class="action-btn btn-favorite" title="В избранное">★</button>
+                    <button id="btn-like" class="action-btn btn-like" title="Нравится">♥</button>
+                </div>
+            </section>
+
+            <!-- ВКЛАДКА 2: ИЗБРАННОЕ (Заглушка для Этапа 3) -->
+            <section id="view-favorites" class="view-section hidden">
+                <div class="state-message">
+                    <div style="font-size: 2.5rem;">★</div>
+                    <h3>Избранные рецепты</h3>
+                    <p>Этот раздел подключим на Этапе 3.</p>
+                </div>
+            </section>
+
+            <!-- ВКЛАДКА 3: РАЦИОН (Заглушка для Этапа 4) -->
+            <section id="view-ration" class="view-section hidden">
+                <div class="state-message">
+                    <div style="font-size: 2.5rem;">🥗</div>
+                    <h3>Конструктор рациона</h3>
+                    <p>Этот раздел подключим на Этапе 4.</p>
+                </div>
+            </section>
+
+            <!-- ВКЛАДКА 4: ПРОФИЛЬ (Заглушка для Этапа 4) -->
+            <section id="view-profile" class="view-section hidden">
+                <div class="state-message">
+                    <div style="font-size: 2.5rem;">👤</div>
+                    <h3>Профиль и аллергены</h3>
+                    <p>Этот раздел подключим на Этапе 4.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Нижняя панель навигации на 4 вкладки -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="view-feed">
+                <span class="nav-icon">🔥</span>
+                <span class="nav-label">Лента</span>
+            </button>
+            <button class="nav-item" data-target="view-favorites">
+                <span class="nav-icon">★</span>
+                <span class="nav-label">Избранное</span>
+            </button>
+            <button class="nav-item" data-target="view-ration">
+                <span class="nav-icon">🥗</span>
+                <span class="nav-label">Рацион</span>
+            </button>
+            <button class="nav-item" data-target="view-profile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Профиль</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ДЕТАЛИ РЕЦЕПТА -->
+    <div id="recipe-modal" class="modal hidden">
+        <div class="modal-backdrop" data-close="recipe-modal"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close="recipe-modal">✕</button>
+            <div id="recipe-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: АВТОРИЗАЦИЯ / РЕГИСТРАЦИЯ -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-backdrop" data-close="auth-modal"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close="auth-modal">✕</button>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Вход</button>
+                <button class="tab-btn" data-tab="register">Регистрация</button>
+            </div>
+            <form id="auth-form">
+                <p id="auth-hint" class="muted-hint">Войдите в свой аккаунт, чтобы загрузить ваши вкусы.</p>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="auth-email" required placeholder="user@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль (6–20 символов)</label>
+                    <input type="password" id="auth-password" minlength="6" maxlength="20" required placeholder="••••••">
+                </div>
+                <div id="auth-error" class="error-text hidden"></div>
+                <button type="submit" class="btn-primary" id="auth-submit-btn">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="/app/js/app.js"></script>
+</body>
+</html>

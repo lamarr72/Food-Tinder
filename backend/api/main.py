@@ -2,10 +2,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.core.exceptions import AppError
 from backend.api.feed_router import router as feed_router
 from backend.api.auth_router import router as auth_router
+from backend.api.profile_router import router as profile_router
+from backend.api.ration_router import router as ration_router
+import os
 
 app = FastAPI(
     title="Food Tinder API",
@@ -24,6 +28,14 @@ app.add_middleware(
 
 app.include_router(feed_router)
 app.include_router(auth_router)
+app.include_router(profile_router)
+app.include_router(ration_router)
+
+os.makedirs("static/images", exist_ok=True)
+os.makedirs("frontend", exist_ok=True)
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/app", StaticFiles(directory="frontend", html=True), name="frontend")
 
 @app.get("/", tags=["Проверка связи"])
 async def root():

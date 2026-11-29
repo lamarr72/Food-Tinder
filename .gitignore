@@ -1,6 +1,7 @@
 #виртуальное окружение
 .venv/
 venv/
+venv1/
 env/
 
 #кэш Python

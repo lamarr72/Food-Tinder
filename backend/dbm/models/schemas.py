@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, RootModel, Field, EmailStr
 from datetime import date
 from backend.dbm.models.core_models import ReactionType
 
+from backend.dbm.models.core_models import MealType
 
 class TagSchema(BaseModel):
     id: int
@@ -131,3 +132,66 @@ class SwipeRequest(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+# --- ДОПОЛНИТЕЛЬНЫЕ СХЕМЫ ДЛЯ ПОЛНОГО API ---
+
+class UnwantedIngredientsUpdate(BaseModel):
+    ingredient_ids: list[int]
+
+
+class UserProfileFullUpdate(UserProfileUpdateSchema):
+    gender: Optional[str] = Field(None, max_length=20)
+    avatar_url: Optional[str] = Field(None, max_length=255)
+
+
+class RationAddRequest(BaseModel):
+    user_id: int
+    dish_id: int
+    meal_type: MealType
+    day_number: int = Field(1, ge=1, le=14)
+    portion_grams: int = Field(100, ge=10, le=2000)
+
+
+class RationUpdateRequest(BaseModel):
+    user_id: int
+    portion_grams: Optional[int] = Field(None, ge=10, le=2000)
+    day_number: Optional[int] = Field(None, ge=1, le=14)
+    meal_type: Optional[MealType] = None
+
+
+class RationAutoGenerateRequest(BaseModel):
+    user_id: int
+    days_count: int = Field(3, ge=1, le=14)
+    meals: Optional[list[MealType]] = None
+
+
+class DishIngredientCreate(BaseModel):
+    ingredient_id: int
+    quantity: float = Field(..., gt=0)
+    unit: str = Field("г", max_length=20)
+
+
+class RecipeStepCreate(BaseModel):
+    step_number: int = Field(..., ge=1)
+    description: str = Field(..., min_length=1)
+    image_url: Optional[str] = None
+
+
+class DishCreateRequest(BaseModel):
+    author_id: int
+    name: str = Field(..., min_length=2, max_length=150)
+    description: Optional[str] = None
+    price: Optional[int] = Field(None, ge=0)
+    calories: Optional[int] = Field(None, ge=0)
+    proteins: Optional[float] = Field(None, ge=0)
+    fats: Optional[float] = Field(None, ge=0)
+    carbs: Optional[float] = Field(None, ge=0)
+    cooking_time: int = Field(15, ge=0)
+    difficulty: int = Field(1, ge=1, le=5)
+    equipment: Optional[str] = None
+    is_public: bool = True
+    tag_ids: list[int] = []
+    ingredients: list[DishIngredientCreate] = []
+    image_urls: list[str] = []
+    steps: list[RecipeStepCreate] = []

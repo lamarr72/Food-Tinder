@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Выбор блюд</title>
+        <link href="./new_style.css" rel="stylesheet"/>
+        <link href="./nav_style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav class="main-nav" aria-label="Основное меню">
+                <a href="./new_index.html" class="nav-btn is-active">Выбор</a>
+                <a href="./favorites.html" class="nav-btn">Лайки</a>
+                <a href="./profile.html" class="nav-btn">Профиль</a>
+            </nav>
+
+            <div class="upper-block" role="group" aria-label="Категории блюд">
+                <button type="button" class="category-btn is-active">Для вас</button>
+                <button type="button" class="category-btn">Завтрак</button>
+                <button type="button" class="category-btn">Обед</button>
+                <button type="button" class="category-btn">Ужин</button>
+                <button type="button" class="category-btn">Десерты</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="lower-block">
+                <div class="dish-image">
+                    <img src="image.jpg" alt="dish-image">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-name">
+                        <h1 class="name">Название блюда</h1>
+                        <button type="button" class="ingrec-button" aria-label="Открыть состав и рецепт">
+                            <img src="./icons/open-panel.svg" alt="open-info">
+                        </button>
+                    </div>
+                    <div class="special-info">
+                        <h2 class="time">Время готовки</h2>
+                        <h2 class="difficulty">Сложность</h2>
+                        <h2 class="count-inrg">Количество ингредиентов</h2>
+                        <h2 class="kkal">ККАЛ</h2>
+                    </div>
+                    <div class="ing-rec">
+                        <div class="ingredients">
+                            <h2 class="count-ingredients">Количество ингредиентов 10</h2>
+                            <ul class="list-ingredients">
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                                <li><span>ингредиент</span><b>количество</b></li>
+                            </ul>
+                        </div>
+                        <div class="recipe">
+                            <h2 class="header-recipe">Рецепт</h2>
+                            <ol class="list-recipe">
+                                <li>шаг рецепта</li>
+                                <li>шаг рецепта</li>
+                                <li>шаг рецепта</li>
+                                <li>шаг рецепта</li>
+                                <li>шаг рецепта</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button type="button" class="not-like-button" aria-label="Не нравится">
+                            <img src="./icons/not-like-icon.svg" alt="not like">
+                        </button>
+                        <button type="button" class="favorite-button" aria-label="В избранное">
+                            <img src="./icons/favorite-icon.svg" alt="favorite">
+                        </button>
+                        <button type="button" class="like-button" aria-label="Нравится">
+                            <img src="./icons/like-icon.svg" alt="like">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            const button = document.querySelector('.ingrec-button');
+            const dishInfo = document.querySelector('.dish-info');
+            button.addEventListener('click', () => {
+                dishInfo.classList.toggle('is-open');
+            });
+
+            document.querySelectorAll('.upper-block .category-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.upper-block .category-btn').forEach((el) => el.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                });
+            });
+        </script>
+
+        <script src="./app.js"></script>
+
+    </body>
+</html>

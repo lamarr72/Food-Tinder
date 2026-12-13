@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Регистрация</title>
+        <link href="./registration_style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <main>
+            <!-- Стрелка назад для мобильной версии -->
+            <a href="#" class="back-btn" aria-label="Назад">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+
+            <div class="auth-block">
+                <div class="type-auth">
+                    <h1 class="registation">Регистрация</h1>
+                    <!-- <h1 class="authorization">Вход</h1> -->
+                </div>
+                <div class="input-block">
+                    <div class="email-block">
+                        <img src="./icons/main-icon.svg" alt="main-icon">
+                        <input type="email" id="email" placeholder="Почта">
+                    </div>
+                    <div class="password-block">
+                        <img src="./icons/lock-icon.svg" alt="lock-icon">
+                        <input type="password" id="password" placeholder="Пароль">
+                        <img src="./icons/visibility-icon.svg" alt="Показать пароль" class="visibility-icon" data-target="password">
+                    </div>
+                    <div class="rep-password-block">
+                        <img src="./icons/lock-icon.svg" alt="lock-icon">
+                        <input type="password" id="rep-password" placeholder="Повторите пароль">
+                        <img src="./icons/visibility-icon.svg" alt="Показать пароль" class="visibility-icon" data-target="rep-password">
+                    </div>
+                </div>
+                <div class="entrance-block">
+                    <button class="reg-button">Зарегистрироваться</button>
+                </div>
+                <div class="have-account">
+                    <p>Уже есть аккаунт?<a href="./login.html">Войти</a></p>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            document.querySelectorAll('.visibility-icon').forEach((icon) => {
+                icon.addEventListener('click', () => {
+                    const inputId = icon.dataset.target;
+                    const input = document.getElementById(inputId);
+                    if (!input) return;
+
+                    const isHidden = input.type === 'password';
+                    input.type = isHidden ? 'text' : 'password';
+                    icon.classList.toggle('is-visible', isHidden);
+                    icon.alt = isHidden ? 'Скрыть пароль' : 'Показать пароль';
+                });
+            });
+        </script>
+
+        <script src="./app.js"></script>
+
+    </body>
+</html>

@@ -1,0 +1,384 @@
+body {
+    background-color: #1f1f21;
+    background-image: url('./background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+.header-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+.header-buttons button {
+    border-radius: 40px;
+    border: none;
+    background-color: rgba(81, 88, 88, 0.6);
+    font-size: 30px;
+    color: rgb(194, 188, 188);
+    white-space: nowrap;
+    padding: 10px 20px;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    border-radius: 50px;
+    background: linear-gradient(#282a2e, #0f1110);
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    width: 95%;
+    max-width: 1500px;
+    max-height: 900px;
+    margin-top: 5%;
+}
+
+/*============================================================*/
+
+/*Левая часть*/
+.image-dish {
+    flex: 1;
+}
+.image-dish img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/*============================================================*/
+
+/*Правая часть*/
+.info-dish {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    color: #fefefe;
+    padding: 0 20px 0 30px;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.toggle-details-button {
+    display: none;
+}
+
+/*Тех. информация*/
+.special-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.special-info > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    background-color: #343637;
+    color: #b3b5b4;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    width: fit-content;
+    padding: 6px 10px;
+    margin: 0;
+    font-size: 15px;
+}
+
+/*============================================================*/
+
+/*Ингредиенты*/
+
+.count-ingredients {
+    color: white;
+    }
+.ingredients {
+    color: #b3b5b4;
+}
+.list-ingredients {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    max-height: 80px;
+    overflow-y: auto;
+    padding: 0 10px 0 0;
+    margin: 10px 0 0 0;
+    list-style: none;
+}
+
+/*Рецепт*/
+
+.text-recipe {
+    max-height: 110px;
+    overflow-y: auto;
+    padding-right: 10px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    font-size: 14px;
+    color: #7d7d7d;
+}
+
+.text-recipe::-webkit-scrollbar,
+.list-ingredients::-webkit-scrollbar {
+    width: 6px;
+}
+.text-recipe::-webkit-scrollbar-track,
+.list-ingredients::-webkit-scrollbar-track {
+    background: #303133;
+    border-radius: 10px;
+}
+.text-recipe::-webkit-scrollbar-thumb,
+.list-ingredients::-webkit-scrollbar-thumb {
+    background: #7a7c7d;
+    border-radius: 10px;
+}
+
+/*============================================================*/
+
+/*Кнопки*/
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 2vw, 100px);
+    margin-top: auto;
+    padding-bottom: 30px;
+}
+
+.action-buttons button {
+    width: clamp(50px, 4vw, 85px);
+    height: clamp(50px, 4vw, 85px);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    padding: 0;
+    background-color: #0f1110;
+}
+
+.action-buttons img {
+    width: clamp(35px, 3vw, 55px);
+    height: clamp(35px, 3vw, 55px);
+    display: block;
+}
+
+.action-buttons .back-button,
+.action-buttons .favorite-button,
+.action-buttons .profile-button {
+    border: 1px solid white;
+    color: white;
+}
+
+.action-buttons .not-like-button {
+    border: 1px solid lightblue;
+    color: lightblue;
+}
+.action-buttons .like-button {
+    border: 1px solid red;
+    color: red;
+}
+
+@media (max-width: 700px) {
+    html, body {
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        overscroll-behavior: none;
+    }
+
+    header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        justify-content: flex-start;
+        padding: 12px 16px;
+    }
+    .header-buttons {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 10px;
+    }
+    .header-buttons button {
+        border-radius: 20px;
+        background-color: rgba(57, 61, 61, 0.767);
+        font-size: 16px;
+        color: rgb(226, 218, 218);
+        white-space: nowrap; 
+    }
+    .header-buttons .settings {
+        padding: 7px 20px;
+    }
+    .header-buttons .settings img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    .main-container {
+        position: relative;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .image-dish {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+    .image-dish img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+
+    /* Эффект стекла с плавным растворением верхнего края */
+    .info-dish {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        padding: 44px 20px 20px;
+        max-height: calc(100dvh - 15%);
+        transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        background: linear-gradient(
+            to bottom,
+            rgba(15, 17, 16, 0.2) 0%,
+            rgba(15, 17, 16, 0.40) 35%,
+            rgba(15, 17, 16, 0.90) 100%
+        );
+        backdrop-filter: blur(10px) saturate(135%);
+        /* Плавное затухание размытия и фона сверху */
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 50px);
+    }
+
+    .info-dish.is-open {
+        height: calc(100dvh - 15%);
+    }
+
+
+    /* Бейджи времени, сложности и ккал на стекле */
+    .special-info > * {
+        color: #c5c5c5;
+        box-shadow: none;
+        backdrop-filter: blur(8px);
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .name-dish {
+        margin: 0 0 12px 0;
+        font-size: 32px;
+    }
+
+    .toggle-details-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 45px;
+        height: 45px;
+        margin-bottom: 12px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        color: #fefefe;
+        transition: transform 0.3s ease, background-color 0.2s ease;
+    }
+    .toggle-details-button img {
+        width: 30px;
+        height: 30px;
+    }
+
+    /*Ингредиенты + рецепт*/
+    .info-dish.is-open .toggle-details-button {
+        transform: rotate(180deg);
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .collapsible-content {
+        max-height: 0;
+        opacity: 0;
+        margin-top: 0;
+        overflow: hidden;
+        transition: 
+            max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+            opacity 0.3s ease,
+            margin-top 0.35s ease;
+    }
+    .info-dish.is-open .collapsible-content {
+        max-height: 450px;
+        opacity: 1;
+        margin-top: 1;
+    }
+    .list-ingredients {
+        max-height: 120px;
+        color: #d4d4d8
+    }
+    .text-recipe {
+        max-height: 150px;
+        color: #d4d4d8; /* Чуть светлее, чтобы хорошо читался поверх стекла */
+    }
+
+    /*Скролл бары*/
+    .text-recipe::-webkit-scrollbar,
+    .list-ingredients::-webkit-scrollbar {
+        width: 6px;
+    }
+    .text-recipe::-webkit-scrollbar-track,
+    .list-ingredients::-webkit-scrollbar-track {
+        background: none;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+    }
+    .text-recipe::-webkit-scrollbar-thumb,
+    .list-ingredients::-webkit-scrollbar-thumb {
+        background: #d4d4d8;
+        background-color: rgba(216, 205, 205, 0.5);
+        border-radius: 10px;
+    }
+
+
+    /*Кнопки внизу*/
+    .action-buttons {
+        margin-top: 25px;       /* Заменяет margin-top: auto на фиксированный отступ от рецепта */
+        padding-bottom: 10px;
+    }
+    .action-buttons button {
+        width: clamp(60px, 2vw, 90px);
+        height: clamp(60px, 2vw, 90px);
+        background: none;
+    }
+    .action-buttons img {
+        width: 40px;
+        height: 40px;
+    }
+}

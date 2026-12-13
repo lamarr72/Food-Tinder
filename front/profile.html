@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Профиль</title>
+        <link href="./profile_style.css" rel="stylesheet"/>
+        <link href="./nav_style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav class="main-nav" aria-label="Основное меню">
+                <a href="./new_index.html" class="nav-btn">Выбор</a>
+                <a href="./favorites.html" class="nav-btn">Лайки</a>
+                <a href="./profile.html" class="nav-btn is-active">Профиль</a>
+            </nav>            
+        </header>
+
+        <main>
+            <div class="profile-container">
+                <section class="profile-card" aria-labelledby="reg-data-title">
+                    <h1 id="reg-data-title" class="card-title">Регистрационные данные</h1>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Почта:</span>
+                            <span class="info-value" data-field="email">user@mail.ru</span>
+                        </div>
+                        <button type="button" class="icon-edit-btn" aria-label="Изменить почту" data-edit="email">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Пароль:</span>
+                            <span class="info-value password-dots" data-field="password">••••••••••</span>
+                        </div>
+                        <button type="button" class="edit-pill-btn" data-edit="password">
+                            <span>Изменить</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="profile-card" aria-labelledby="user-info-title">
+                    <h2 id="user-info-title" class="card-title">Информация о пользователе</h2>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Имя:</span>
+                            <span class="info-value" data-field="name">Константин</span>
+                        </div>
+                        <button type="button" class="edit-pill-btn" data-edit="name">
+                            <span>Изменить</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Дата рождения:</span>
+                            <span class="info-value" data-field="birthdate">14.05.1998</span>
+                        </div>
+                        <button type="button" class="edit-pill-btn" data-edit="birthdate">
+                            <span>Изменить</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Рост:</span>
+                            <span class="info-value" data-field="height">180 см</span>
+                        </div>
+                        <button type="button" class="edit-pill-btn" data-edit="height">
+                            <span>Изменить</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Вес:</span>
+                            <span class="info-value" data-field="weight">76 кг</span>
+                        </div>
+                        <button type="button" class="edit-pill-btn" data-edit="weight">
+                            <span>Изменить</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-text">
+                            <span class="info-label">Нежелательные продукты:</span>
+                            <span class="info-value" data-field="disliked">Орехи, Лук</span>
+                        </div>
+                        <button type="button" class="edit-pill-btn" data-edit="disliked">
+                            <span>Изменить</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <script>
+            document.querySelectorAll('.main-nav .nav-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.main-nav .nav-btn').forEach((el) => el.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                });
+            });
+
+            document.querySelectorAll('[data-edit]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const fieldName = btn.dataset.edit;
+                    const row = btn.closest('.info-row');
+                    const valueEl = row.querySelector('.info-value');
+                    if (!valueEl || row.querySelector('.inline-edit-input')) return;
+
+                    const isPassword = fieldName === 'password';
+                    const currentText = isPassword ? '' : valueEl.textContent.trim();
+
+                    const input = document.createElement('input');
+                    input.type = isPassword ? 'password' : 'text';
+                    input.className = 'inline-edit-input';
+                    input.value = currentText;
+                    input.placeholder = isPassword ? 'Новый пароль' : '';
+
+                    const originalDisplay = valueEl.style.display;
+                    valueEl.style.display = 'none';
+                    valueEl.after(input);
+                    input.focus();
+
+                    const commit = () => {
+                        const nextVal = input.value.trim();
+                        if (nextVal) {
+                            valueEl.textContent = isPassword ? '•'.repeat(Math.max(8, nextVal.length)) : nextVal;
+                        }
+                        input.remove();
+                        valueEl.style.display = originalDisplay;
+                    };
+
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') commit();
+                        if (e.key === 'Escape') {
+                            input.remove();
+                            valueEl.style.display = originalDisplay;
+                        }
+                    });
+
+                    input.addEventListener('blur', commit);
+                });
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Избранные блюда</title>
+        <link href="./favorites_style.css" rel="stylesheet"/>
+        <link href="./nav_style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav class="main-nav" aria-label="Основное меню">
+                <a href="./new_index.html" class="nav-btn">Выбор</a>
+                <a href="./favorites.html" class="nav-btn is-active">Лайки</a>
+                <a href="./profile.html" class="nav-btn">Профиль</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="favorites-container" aria-labelledby="favorites-title">
+                <h1 id="favorites-title" class="page-title">Избранные блюда</h1>
+
+                <div class="toolbar">
+                    <div class="category-tabs" role="group" aria-label="Категории избранного">
+                        <button type="button" class="category-chip is-active" data-category="all">Все</button>
+                        <button type="button" class="category-chip" data-category="breakfast">Завтрак</button>
+                        <button type="button" class="category-chip" data-category="lunch">Обед</button>
+                        <button type="button" class="category-chip" data-category="dinner">Ужин</button>
+                        <button type="button" class="category-chip" data-category="dessert">Десерты</button>
+                    </div>
+
+                    <button type="button" class="filters-btn" id="filters-toggle-btn">
+                        <span>Фильтры</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="18" x2="20" y2="18"></line>
+                            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+                            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+                            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="dishes-grid" id="dishes-grid">
+                    <article
+                        class="dish-card"
+                        data-category="breakfast"
+                        data-time="25 мин"
+                        data-difficulty="Легко"
+                        data-kcal="240 ккал"
+                        data-ingredients='[{"name":"Молоко","amount":"300 мл"},{"name":"Яйца","amount":"2 шт."},{"name":"Мука","amount":"130 г"},{"name":"Сахар","amount":"1 ст. л."},{"name":"Соль","amount":"щепотка"},{"name":"Растительное масло","amount":"2 ст. л."}]'
+                        data-recipe='["Взбейте яйца с сахаром и солью, добавьте половину молока и муку до однородного теста.","Влейте оставшееся молоко и масло, перемешайте и дайте тесту постоять 10 минут.","Обжарьте тонкие блинчики на разогретой сковороде по 40–60 секунд с каждой стороны."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/crepes.jpg" alt="Блинчики">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Блинчики из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Блинчики</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="dinner"
+                        data-time="35 мин"
+                        data-difficulty="Средне"
+                        data-kcal="290 ккал"
+                        data-ingredients='[{"name":"Тесто для пиццы","amount":"250 г"},{"name":"Томаты в собственном соку","amount":"120 г"},{"name":"Моцарелла","amount":"150 г"},{"name":"Свежий базилик","amount":"6 листьев"},{"name":"Оливковое масло","amount":"1 ст. л."},{"name":"Соль","amount":"по вкусу"}]'
+                        data-recipe='["Раскатайте тесто в круг толщиной около 4–5 мм и переложите на противень или камень.","Смажьте основу измельчёнными томатами с солью и каплей оливкового масла, разложите моцареллу.","Выпекайте при 240 °C 10–12 минут до румяной корочки, затем украсьте базиликом."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/pizza.jpg" alt="Пицца Маргарита">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Пиццу Маргарита из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Пицца Маргарита</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="breakfast"
+                        data-time="20 мин"
+                        data-difficulty="Легко"
+                        data-kcal="310 ккал"
+                        data-ingredients='[{"name":"Мука","amount":"160 г"},{"name":"Молоко","amount":"200 мл"},{"name":"Яйцо","amount":"1 шт."},{"name":"Разрыхлитель","amount":"1 ч. л."},{"name":"Сахар","amount":"2 ст. л."},{"name":"Сливочное масло","amount":"25 г"}]'
+                        data-recipe='["Смешайте сухие ингредиенты: муку, разрыхлитель и сахар.","Добавьте яйцо, молоко и растопленное сливочное масло, перемешайте до густого теста.","Жарьте небольшие толстые панкейки на среднем огне до появления пузырьков, затем переверните."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/pancakes.jpg" alt="Панкейки">
+                            <button type="button" class="fav-heart-btn  is-liked" aria-label="Убрать Панкейки из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Панкейки</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="lunch"
+                        data-time="20 мин"
+                        data-difficulty="Легко"
+                        data-kcal="410 ккал"
+                        data-ingredients='[{"name":"Паста","amount":"180 г"},{"name":"Томатный соус","amount":"150 мл"},{"name":"Чеснок","amount":"1 зубчик"},{"name":"Пармезан","amount":"30 г"},{"name":"Оливковое масло","amount":"1 ст. л."}]'
+                        data-recipe='["Отварите пасту в подсоленной воде до состояния al dente, сохранив немного воды от варки.","Прогрейте чеснок в оливковом масле, влейте томатный соус и прогрейте 3–4 минуты.","Соедините пасту с соусом, при необходимости добавьте воду от пасты и посыпьте тёртым пармезаном."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/pasta.jpg" alt="Паста с соусом">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Пасту с соусом из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Паста с соусом</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="lunch"
+                        data-time="18 мин"
+                        data-difficulty="Легко"
+                        data-kcal="370 ккал"
+                        data-ingredients='[{"name":"Спагетти","amount":"180 г"},{"name":"Сливочное масло","amount":"30 г"},{"name":"Сыр","amount":"40 г"},{"name":"Базилик","amount":"4 листа"},{"name":"Чёрный перец","amount":"по вкусу"}]'
+                        data-recipe='["Отварите спагетти в кипящей подсоленной воде согласно инструкции на упаковке.","Слейте воду, оставив пару ложек, и сразу растопите в горячей пасте сливочное масло.","Добавьте сыр и перец, перемешайте до кремовой текстуры и подавайте с базиликом."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/spaghetti.jpg" alt="Спагетти">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Спагетти из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Спагетти</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="dinner"
+                        data-time="45 мин"
+                        data-difficulty="Средне"
+                        data-kcal="480 ккал"
+                        data-ingredients='[{"name":"Спагетти","amount":"180 г"},{"name":"Фарш","amount":"220 г"},{"name":"Томаты","amount":"200 г"},{"name":"Морковь","amount":"60 г"},{"name":"Сельдерей","amount":"50 г"}]'
+                        data-recipe='["Обжарьте мелко нарезанные морковь и сельдерей, затем добавьте фарш и подрумяньте.","Влейте измельчённые томаты, посолите, поперчите и тушите на слабом огне 25 минут.","Подайте соус поверх горячих спагетти."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/bolognese.jpg" alt="Паста Болоньезе">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Пасту Болоньезе из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Паста Болоньезе</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="dinner"
+                        data-time="50 мин"
+                        data-difficulty="Средне"
+                        data-kcal="520 ккал"
+                        data-ingredients='[{"name":"Листы лазаньи","amount":"6 шт."},{"name":"Мясной соус","amount":"300 г"},{"name":"Соус бешамель","amount":"250 мл"},{"name":"Сыр","amount":"120 г"}]'
+                        data-recipe='["Смажьте форму соусом и выложите слой листов лазаньи, мясного соуса, бешамеля и сыра.","Повторите слои, завершив верхний слой соусом бешамель и сыром.","Запекайте при 190 °C около 30–35 минут до золотистой корочки."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/lasagna.jpg" alt="Лазанья">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Лазанью из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Лазанья</h2>
+                    </article>
+
+                    <article
+                        class="dish-card"
+                        data-category="lunch"
+                        data-time="22 мин"
+                        data-difficulty="Легко"
+                        data-kcal="395 ккал"
+                        data-ingredients='[{"name":"Пенне","amount":"180 г"},{"name":"Томатный соус","amount":"160 мл"},{"name":"Сыр","amount":"35 г"},{"name":"Базилик","amount":"4 листа"}]'
+                        data-recipe='["Отварите пенне в подсоленной воде до готовности и слейте жидкость.","Прогрейте томатный соус на сковороде, добавьте пенне и перемешайте.","Посыпьте сыром и украсьте листьями базилика перед подачей."]'
+                    >
+                        <div class="dish-thumb">
+                            <img src="./images/penne.jpg" alt="Пенне в томатном соусе">
+                            <button type="button" class="fav-heart-btn is-liked" aria-label="Убрать Пенне в томатном соусе из избранного">
+                                <svg viewBox="0 0 24 24" class="heart-icon">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="dish-title">Пенне в томатном соусе</h2>
+                    </article>
+                </div>
+
+                <p class="empty-message" id="empty-message" hidden>В избранном пока нет блюд</p>
+            </section>
+        </main>
+
+        <!-- Модальное окно с подробной информацией о блюде -->
+        <div class="dish-modal-backdrop" id="dish-modal" hidden aria-hidden="true">
+            <div class="dish-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-dish-title">
+                <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Закрыть окно">✕</button>
+
+                <div class="modal-dish-image">
+                    <img id="modal-dish-img" src="" alt="">
+                </div>
+
+                <div class="modal-dish-info">
+                    <div class="modal-dish-header">
+                        <h2 id="modal-dish-title" class="modal-dish-title"></h2>
+                        <button type="button" class="modal-fav-btn is-liked" id="modal-fav-btn" aria-label="Убрать из избранного">
+                            <svg viewBox="0 0 24 24" class="heart-icon">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="modal-special-info">
+                        <span class="meta-pill" id="modal-dish-time"></span>
+                        <span class="meta-pill" id="modal-dish-difficulty"></span>
+                        <span class="meta-pill" id="modal-dish-count"></span>
+                        <span class="meta-pill" id="modal-dish-kcal"></span>
+                    </div>
+
+                    <div class="modal-ing-rec">
+                        <h3 class="modal-section-title" id="modal-ing-heading">Ингредиенты</h3>
+                        <ul class="modal-list-ingredients" id="modal-list-ingredients"></ul>
+
+                        <h3 class="modal-section-title">Рецепт</h3>
+                        <ol class="modal-list-recipe" id="modal-list-recipe"></ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const grid = document.getElementById('dishes-grid');
+            const emptyMessage = document.getElementById('empty-message');
+            let activeCategory = 'all';
+            let currentModalCard = null;
+
+            const modal = document.getElementById('dish-modal');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalFavBtn = document.getElementById('modal-fav-btn');
+            const modalImg = document.getElementById('modal-dish-img');
+            const modalTitle = document.getElementById('modal-dish-title');
+            const modalTime = document.getElementById('modal-dish-time');
+            const modalDifficulty = document.getElementById('modal-dish-difficulty');
+            const modalCount = document.getElementById('modal-dish-count');
+            const modalKcal = document.getElementById('modal-dish-kcal');
+            const modalIngHeading = document.getElementById('modal-ing-heading');
+            const modalIngList = document.getElementById('modal-list-ingredients');
+            const modalRecipeList = document.getElementById('modal-list-recipe');
+
+            function updateEmptyState() {
+                const visibleCards = [...grid.querySelectorAll('.dish-card')].filter(
+                    (card) => card.style.display !== 'none'
+                );
+                emptyMessage.hidden = visibleCards.length > 0;
+            }
+
+            function applyCategoryFilter(category) {
+                activeCategory = category;
+                grid.querySelectorAll('.dish-card').forEach((card) => {
+                    const matches = category === 'all' || card.dataset.category === category;
+                    card.style.display = matches ? '' : 'none';
+                });
+                updateEmptyState();
+            }
+
+            function removeCardFromFavorites(card) {
+                if (!card) return;
+                const heartBtn = card.querySelector('.fav-heart-btn');
+                if (heartBtn) heartBtn.classList.remove('is-liked');
+                card.classList.add('is-removing');
+
+                setTimeout(() => {
+                    card.remove();
+                    updateEmptyState();
+                }, 180);
+            }
+
+            function openDishModal(card) {
+                currentModalCard = card;
+                const imgEl = card.querySelector('.dish-thumb img');
+                const titleEl = card.querySelector('.dish-title');
+                const titleText = titleEl ? titleEl.textContent.trim() : 'Блюдо';
+
+                let ingredients = [];
+                let recipe = [];
+                try {
+                    ingredients = JSON.parse(card.dataset.ingredients || '[]');
+                } catch (_) {
+                    ingredients = [];
+                }
+                try {
+                    recipe = JSON.parse(card.dataset.recipe || '[]');
+                } catch (_) {
+                    recipe = [];
+                }
+
+                modalImg.src = imgEl ? imgEl.src : '';
+                modalImg.alt = titleText;
+                modalTitle.textContent = titleText;
+
+                modalTime.textContent = card.dataset.time || '25 мин';
+                modalDifficulty.textContent = card.dataset.difficulty || 'Легко';
+                modalCount.textContent = `${ingredients.length} ингредиентов`;
+                modalKcal.textContent = card.dataset.kcal || '300 ккал';
+
+                modalIngHeading.textContent = `Количество ингредиентов: ${ingredients.length}`;
+                modalIngList.innerHTML = ingredients
+                    .map((item) => `<li><span>${item.name}</span><b>${item.amount}</b></li>`)
+                    .join('');
+
+                modalRecipeList.innerHTML = recipe
+                    .map((step) => `<li>${step}</li>`)
+                    .join('');
+
+                modalFavBtn.classList.add('is-liked');
+                modal.hidden = false;
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            }
+
+            function closeDishModal() {
+                modal.hidden = true;
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+                currentModalCard = null;
+            }
+
+            document.querySelectorAll('.category-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.category-chip').forEach((el) => el.classList.remove('is-active'));
+                    chip.classList.add('is-active');
+                    applyCategoryFilter(chip.dataset.category);
+                });
+            });
+
+            grid.querySelectorAll('.fav-heart-btn').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const card = btn.closest('.dish-card');
+                    removeCardFromFavorites(card);
+                });
+            });
+
+            grid.querySelectorAll('.dish-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    openDishModal(card);
+                });
+            });
+
+            modalFavBtn.addEventListener('click', () => {
+                const targetCard = currentModalCard;
+                closeDishModal();
+                removeCardFromFavorites(targetCard);
+            });
+
+            modalCloseBtn.addEventListener('click', closeDishModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeDishModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.hidden) {
+                    closeDishModal();
+                }
+            });
+
+            updateEmptyState();
+        </script>
+    </body>
+</html>

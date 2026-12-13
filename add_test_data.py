@@ -75,7 +75,7 @@ async def add_test_data():
                     "cooking_time": 10, "difficulty": 1, "equipment": "Сковорода", "rating": 5.0,
                     "tags": ["Завтрак", "Высокий белок", "Быстрое"],
                     "ingredients": [("Яйцо куриное", 3.0, "шт"), ("Сливочное масло", 15.0, "г")],
-                    "images": ["/static/images/scramble_1.jpg", "/static/images/scramble_2.jpg"],
+                    "images": ["https://www.myhumblefood.com/wp-content/uploads/2018/01/scramble6-1024x576.jpg", "/static/images/scramble_2.jpg"],
                     "steps": [
                         (1, "Слегка взбить яйца вилкой до однородности.", "/static/images/step_1.jpg"),
                         (2, "Растопить сливочное масло на слабом огне и влить яйца, постоянно помешивая.", None)
@@ -91,7 +91,7 @@ async def add_test_data():
                         ("Овсяные хлопья", 60.0, "г"), ("Молоко", 200.0, "мл"),
                         ("Банан", 1.0, "шт"), ("Мед", 15.0, "г")
                     ],
-                    "images": ["/static/images/oatmeal_1.jpg"],
+                    "images": ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ9E-XO8ylNPxZbkRA67_5_HwaFl2iKGAdNaAb9tASGQ&s=10"],
                     "steps": [
                         (1, "Засыпать хлопья в кипящее молоко и варить 10 минут.", None),
                         (2, "Украсить нарезанным бананом и полить медом.", None)
@@ -107,7 +107,7 @@ async def add_test_data():
                         ("Хлеб цельнозерновой", 2.0, "шт"), ("Творожный сыр", 40.0, "г"),
                         ("Авокадо", 0.5, "шт"), ("Лосось", 60.0, "г")
                     ],
-                    "images": ["/static/images/avocado_toast.jpg"],
+                    "images": ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_g2E71ViQiU24eaIuJWCs-3pDvP7OV5lr-9HGcRL34NbUQV8zW8spT20&s=10"],
                     "steps": [
                         (1, "Подсушить хлеб в тостере и намазать творожным сыром.", None),
                         (2, "Выложить сверху ломтики авокадо и слабосоленого лосося.", None)
@@ -123,7 +123,7 @@ async def add_test_data():
                         ("Куриное филе", 180.0, "г"), ("Рис", 80.0, "г"),
                         ("Брокколи", 100.0, "г"), ("Оливковое масло", 10.0, "мл")
                     ],
-                    "images": ["/static/images/chicken_rice.jpg"],
+                    "images": ["https://www.russianfood.com/dycontent/images_upl/653/big_652006.jpg"],
                     "steps": [
                         (1, "Отварить рис и брокколи в подсоленной воде.", None),
                         (2, "Обжарить нарезанное филе на оливковом масле до золотистой корочки.", None)
@@ -138,7 +138,7 @@ async def add_test_data():
                     "ingredients": [
                         ("Лосось", 200.0, "г"), ("Оливковое масло", 10.0, "мл"), ("Брокколи", 120.0, "г")
                     ],
-                    "images": ["/static/images/baked_salmon.jpg"],
+                    "images": ["https://diabetoved.ru/upload/resize_cache/iblock/342/940_387_1/3422cbce45d688c644e0cbdd12ac4003.jpg"],
                     "steps": [
                         (1, "Разогреть духовку до 190 градусов.", None),
                         (2, "Сбрызнуть рыбу и брокколи маслом и запекать 20 минут.", None)
@@ -154,7 +154,7 @@ async def add_test_data():
                         ("Творог", 200.0, "г"), ("Яйцо куриное", 1.0, "шт"),
                         ("Мука", 30.0, "г"), ("Сметана", 40.0, "г")
                     ],
-                    "images": ["/static/images/syrniki.jpg"],
+                    "images": ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl1gDrXY2odXtdi1bF5l9lF7TzddTyhZFKJulhdPqxPbY91RLKEzSYXm5a&s=10"],
                     "steps": [
                         (1, "Смешать творог, яйцо и муку, сформировать шайбочки.", None),
                         (2, "Обжарить с двух сторон под крышкой и подавать со сметаной.", None)
@@ -170,7 +170,7 @@ async def add_test_data():
                         ("Говядина", 150.0, "г"), ("Свекла", 100.0, "г"),
                         ("Картофель", 100.0, "г"), ("Капуста", 80.0, "г"), ("Сметана", 30.0, "г")
                     ],
-                    "images": ["/static/images/borscht.jpg"],
+                    "images": ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnWCs_lFy3CHgerX5Yjn547w87dGacZ7wjlB5K2kysBwew1nQ_FNlRSbQ&s=10"],
                     "steps": [
                         (1, "Сварить бульон из говядины, добавить картофель и капусту.", None),
                         (2, "Добавить тушеную свеклу, проварить 10 минут и подавать со сметаной.", None)
@@ -186,7 +186,7 @@ async def add_test_data():
                         ("Помидор", 120.0, "г"), ("Огурец", 100.0, "г"),
                         ("Сыр фета", 60.0, "г"), ("Оливковое масло", 15.0, "мл")
                     ],
-                    "images": ["/static/images/greek_salad.jpg"],
+                    "images": ["https://art-lunch.ru/content/uploads/2018/07/Greek_salad.jpg"],
                     "steps": [
                         (1, "Крупно нарезать помидоры и огурцы.", None),
                         (2, "Выложить сверху кубики феты и полить оливковым маслом.", None)
@@ -194,7 +194,7 @@ async def add_test_data():
                 },
                 {
                     "name": "Фруктовый боул с клубникой и персиком",
-                    "description": "Тестовое блюдо с аллергенами Ирины (должно автоматически отсекаться в её ленте!).",
+                    "description": "Тестовое блюдо с аллергенами Ирины.",
                     "price": 220, "calories": 260, "proteins": 9.0, "fats": 10.0, "carbs": 34.0,
                     "cooking_time": 5, "difficulty": 1, "equipment": "Миска", "rating": 4.5,
                     "tags": ["Завтрак", "Перекус", "Вегетарианское", "Быстрое"],
@@ -202,7 +202,7 @@ async def add_test_data():
                         ("Греческий йогурт", 150.0, "г"), ("Клубника", 80.0, "г"),
                         ("Персик", 1.0, "шт"), ("Грецкий орех", 20.0, "г")
                     ],
-                    "images": ["/static/images/fruit_bowl.jpg"],
+                    "images": ["https://menunedeli.ru/wp-content/uploads/2021/07/Smuzi-boul-s-persikami-i-yagodami-500x350-1200x800.jpg"],
                     "steps": [
                         (1, "Выложить йогурт в миску и украсить нарезанными фруктами и орехами.", None)
                     ]

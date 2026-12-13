@@ -52,3 +52,11 @@ async def process_swipe(
         "status": "success", 
         "message": "Реакция успешно учтена"
     }
+
+@router.get("/favorites")
+async def get_favorites(
+    user_id: int,
+    session: AsyncSession = Depends(get_db_session),
+):
+    favorites = await db_manager.get_user_favorites(session=session, user_id=user_id)
+    return {"status": "success", "data": favorites}

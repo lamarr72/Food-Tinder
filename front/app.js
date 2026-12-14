@@ -1,3 +1,10 @@
+function makeSessionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return "guest_" + window.crypto.randomUUID();
+    }
+    return "guest_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12);
+}
+
 async function req(url, method = "GET", body = null) {
     const res = await fetch(url, {
         method,
@@ -15,7 +22,7 @@ async function req(url, method = "GET", body = null) {
 async function getUserId() {
     let token = localStorage.getItem("token");
     if (!token) {
-        const sid = localStorage.getItem("sid") || ("guest_" + crypto.randomUUID());
+        const sid = localStorage.getItem("sid") || makeSessionId();;
         localStorage.setItem("sid", sid);
         const res = await req("/auth/guest", "POST", { session_id: sid });
         token = res.access_token;
@@ -42,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 }
                 const url = isReg ? "/auth/register" : "/auth/login";
                 const body = isReg
-                    ? { session_id: localStorage.getItem("sid") || ("guest_" + crypto.randomUUID()), email, password }
+                    ? { session_id: localStorage.getItem("sid") || makeSessionId(), email, password }
                     : { email, password };
 
                 const res = await req(url, "POST", body);

@@ -7,6 +7,11 @@ from backend.core.exceptions import AppError
 from backend.api.feed_router import router as feed_router
 from backend.api.auth_router import router as auth_router
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from backend.api.profile_router import router as profile_router
+import os
+
 app = FastAPI(
     title="Food Tinder API",
     description="Бэкенд сервиса персональных рекомендаций рецептов",
@@ -35,3 +40,15 @@ async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
         status_code=exc.status_code,
         content={"detail": exc.detail},
     )
+
+
+os.makedirs("front", exist_ok=True)
+# Определяем корень проекта (на два уровня выше backend/api/main.py)
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+FRONT_DIR = BASE_DIR / "front"
+app.include_router(profile_router)
+app.mount("/app", StaticFiles(directory=str(FRONT_DIR), html=True), name="frontend")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("backend.api.main:app", host="127.0.0.1", port=8000, reload=True)

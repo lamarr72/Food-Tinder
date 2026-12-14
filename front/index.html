@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Food Tinder</title>
+        <link href="./style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <div class="header-buttons">
+                <button class="settings">
+                    <img src="./icons/settings-icon.svg" alt="settings">
+                </button>
+                <button class="for-you">Для Вас</button>
+                <button class="breakfast">Завтрак</button>
+                <button class="lunch">Обед</button>
+                <button class="dinner">Ужин</button>
+                <button class="desserts">Десерты</button>
+            </div>
+        </header>
+        <main class="main-container">
+
+            <div class="image-dish">
+                <img src="./image.jpg" alt="Картинка блюда">
+                <!--img src="./image.png" alt="Картинка блюда"-->
+            </div>
+
+            <div class="info-dish">
+                <div class="title-row">
+                    <h1 class="name-dish">Лазанья Болоньезе</h1>
+                    <button class="toggle-details-button" aria-label="Показать рецепт">
+                        <img src="./icons/open-panel.svg" alt="open-panel">
+                    </button>
+                </div>
+
+                <div class="special-info">
+                    <h2 class="time-dish"><img src="./icons/clock.svg" alt="clock">60 мин</h2>
+                    <h2 class="difficult-dish"><img src="./icons/chef-head.svg" alt="'chef-head">Средняя сложность</h2>
+                    <h2 class="kkal-dish"><img src="./icons/fire.svg" alt="fire">620 ккал</h2>
+                    <h2 class="count-products"><img src="./icons/cart.svg" alt="cart">12 ингредиентов</h2>
+                </div>
+
+                <div class="collapsible-content">
+                    <div class="ingredients">
+                        <h2 class="count-ingredients">6 ингредиентов</h2>
+                        <ul class="list-ingredients">
+                            <li>Фарш</li>
+                            <li>Сыр</li>
+                            <li>Томаты</li>
+                            <li>Листы лазаньи</li>
+                            <li>Лук</li>
+                            <li>Чеснок</li>
+                            <li>Фарш</li>
+                            <li>Сыр</li>
+                            <li>Томаты</li>
+                            <li>Листы лазаньи</li>
+                            <li>Лук</li>
+                            <li>Чеснок</li>
+                            <li>Фарш</li>
+                            <li>Сыр</li>
+                            <li>Томаты</li>
+                            <li>Листы лазаньи</li>
+                            <li>Лук</li>
+                            <li>Чеснок</li>
+                        </ul>
+                    </div>
+
+                    <div class="recipe">
+                        <h2 class="header-recipe">Рецепт</h2>
+                        <p class="text-recipe">Рецепт приготовления ебейшей лазаньи, чтобы было пальчики оближешь Рецепт приготовления ебейшей лазаньи, чтобы было пальчики оближешь Рецепт приготовления ебейшей лазаньи, чтобы было пальчики оближешь Рецепт приготовления ебейшей лазаньи, чтобы было пальчики оближешь Рецепт приготовления ебейшей лазаньи, чтобы было пальчики оближешь Рецепт приготовления ебейшей лазаньи, чтобы было пальчики оближешь</p>
+                    </div>
+                </div>
+
+
+                <div class="action-buttons">
+                    <button class="back-button"><img src="./icons/back-icon.svg" alt="back-icon"></button>
+                    <button class="not-like-button"><img src="./icons/not-like-icon.svg" atl="not-like"></button>
+                    <button class="favorite-button"><img src="./icons/favorite-icon.svg" atl="favorite"></button>
+                    <button class="like-button"><img src="./icons/like-icon.svg" alt="like"></button>
+                    <button class="profile-button"><img src="./icons/profile-icon.svg" alt="profile"></button>
+                </div> 
+            </div>
+        </main>
+
+        <script>
+            const toggleBtn = document.querySelector('.toggle-details-button');
+            const infoDish = document.querySelector('.info-dish');
+
+            toggleBtn.addEventListener('click', () => {
+                infoDish.classList.toggle('is-open');
+            });
+        </script>
+
+    </body>
+</html>

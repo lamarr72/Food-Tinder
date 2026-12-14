@@ -1,0 +1,553 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #161618;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #f3f4f6;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Основной блок */
+main {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 16px 24px 40px;
+}
+
+.favorites-container {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-title {
+    margin: 0 0 18px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f9fafb;
+    letter-spacing: -0.3px;
+}
+
+/* Панель категорий и кнопка фильтров */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.category-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.category-chip {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+    color: #d1d5db;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.category-chip:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.category-chip.is-active {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.filters-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    color: #e5e7eb;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filters-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+/* Сетка карточек блюд */
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 20px;
+}
+
+.dish-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.dish-card.is-removing {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.dish-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: #252629;
+}
+
+.dish-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.dish-card:hover .dish-thumb img {
+    transform: scale(1.03);
+}
+
+/* Сердечко в правом верхнем углу */
+.fav-heart-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(20, 21, 24, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.fav-heart-btn:hover {
+    background-color: rgba(20, 21, 24, 0.82);
+    transform: scale(1.06);
+}
+
+.fav-heart-btn:active {
+    transform: scale(0.94);
+}
+
+.heart-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.72);
+    stroke-width: 2;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.fav-heart-btn.is-liked .heart-icon {
+    fill: #e83f48;
+    stroke: #e83f48;
+}
+
+.dish-title {
+    margin: 10px 2px 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #f3f4f6;
+}
+
+.empty-message {
+    margin: 48px 0 0;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 17px;
+}
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО С ИНФОРМАЦИЕЙ О БЛЮДЕ
+   ========================================= */
+.dish-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.dish-modal-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1120px;
+    height: min(84dvh, 760px);
+    border-radius: 36px;
+    overflow: hidden;
+    background: linear-gradient(rgba(40, 42, 46, 0.95), rgba(15, 17, 16, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 4;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: rgba(20, 21, 24, 0.72);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.modal-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    transform: scale(1.05);
+}
+
+.modal-dish-image {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.modal-dish-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-dish-info {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 24px 28px 24px 32px;
+}
+
+.modal-dish-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-right: 42px;
+}
+
+.modal-dish-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.modal-fav-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 63, 72, 0.65);
+    background-color: rgba(232, 63, 72, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s;
+}
+
+.modal-fav-btn:hover {
+    background-color: rgba(232, 63, 72, 0.26);
+    transform: scale(1.05);
+}
+
+.modal-fav-btn .heart-icon {
+    width: 22px;
+    height: 22px;
+    fill: #e83f48;
+    stroke: #e83f48;
+}
+
+.modal-special-info {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.meta-pill {
+    background-color: #343637;
+    color: #d1d5db;
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.modal-ing-rec {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    color: #b3b5b4;
+    margin-top: 16px;
+    padding-right: 6px;
+}
+
+.modal-ing-rec::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-ing-rec::-webkit-scrollbar-track {
+    background: #303133;
+    border-radius: 10px;
+}
+
+.modal-ing-rec::-webkit-scrollbar-thumb {
+    background: #7a7c7d;
+    border-radius: 10px;
+}
+
+.modal-section-title {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #f3f4f6;
+}
+
+.modal-section-title:first-child {
+    margin-top: 0;
+}
+
+.modal-list-ingredients {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.modal-list-ingredients li {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 6px 0;
+    font-size: 15px;
+}
+
+.modal-list-ingredients li:last-of-type {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.modal-list-recipe {
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+}
+
+.modal-list-recipe li {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 6px 0;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.modal-list-recipe li:last-of-type {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ (меньше 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    main {
+        padding: 12px 14px 28px;
+    }
+
+    .page-title {
+        font-size: 28px;
+        margin-bottom: 14px;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .category-tabs {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .category-chip {
+        font-size: 15px;
+        padding: 7px 15px;
+    }
+
+    .filters-btn {
+        font-size: 15px;
+        padding: 7px 15px;
+    }
+
+    .dishes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 14px;
+    }
+
+    .dish-thumb {
+        border-radius: 18px;
+    }
+
+    .fav-heart-btn {
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .heart-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dish-title {
+        margin-top: 8px;
+        font-size: 16px;
+    }
+
+    /* Модальное окно на мобильных экранах */
+    .dish-modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .dish-modal-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .modal-close-btn {
+        top: 14px;
+        right: 14px;
+    }
+
+    .modal-dish-image {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        height: auto;
+    }
+
+    .modal-dish-info {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-height: 82dvh;
+        padding: 68px 16px 22px;
+        background: linear-gradient(
+            to bottom,
+            rgba(15, 17, 16, 0) 0%,
+            rgba(15, 17, 16, 0.72) 28%,
+            rgba(15, 17, 16, 0.98) 100%
+        );
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 54px,
+            #000 100%
+        );
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 54px,
+            #000 100%
+        );
+    }
+
+    .modal-dish-header {
+        padding-right: 0;
+    }
+
+    .modal-dish-title {
+        font-size: 23px;
+    }
+
+    .modal-fav-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .meta-pill {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}
